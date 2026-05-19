@@ -1,0 +1,66 @@
+@extends('layouts.auth')
+
+@section('title', 'Вход в систему')
+
+@section('content')
+<div class="login-box">
+  <div class="login-logo">
+    <a href="#"><b>Markedia</b> Blog</a>
+  </div>
+  <!-- /.login-logo -->
+  <div class="card">
+    <div class="card-body login-card-body">
+      <p class="login-box-msg">Вход в систему</p>
+
+      <form action="{{ route('login') }}" method="post">
+        @csrf
+        
+        <div class="input-group mb-3">
+          <input type="email" 
+                 class="form-control @error('email') is-invalid @enderror" 
+                 placeholder="Email" 
+                 name="email" 
+                 value="{{ old('email') }}" 
+                 required>
+          <div class="input-group-append">
+            <div class="input-group-text">
+              <span class="fas fa-envelope"></span>
+            </div>
+          </div>
+          @error('email')
+            <span class="error invalid-feedback">{{ $message }}</span>
+          @enderror
+        </div>
+        
+        <div class="input-group mb-3">
+          <input type="password" 
+                 class="form-control @error('password') is-invalid @enderror" 
+                 placeholder="Password" 
+                 name="password" 
+                 required>
+          <div class="input-group-append">
+            <div class="input-group-text">
+              <span class="fas fa-lock"></span>
+            </div>
+          </div>
+          @error('password')
+            <span class="error invalid-feedback">{{ $message }}</span>
+          @enderror
+        </div>
+        
+        <div class="row">
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary btn-block">Войти</button>
+          </div>
+        </div>
+      </form>
+
+      <p class="mb-1 mt-3 text-center">
+        <a href="{{ route('register.create') }}">Нет аккаунта? Зарегистрироваться</a>
+      </p>
+    </div>
+    <!-- /.login-card-body -->
+  </div>
+</div>
+<!-- /.login-box -->
+@endsection
